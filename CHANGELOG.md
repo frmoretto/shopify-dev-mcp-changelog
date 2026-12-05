@@ -14,6 +14,24 @@ model's context, measured with default environment variables.
 
 ---
 
+## 1.19.3 — 2026-12-03 · 1.19.2 — 2026-12-01
+- No change to tools, parameters or descriptions. 1.19.3 bundles more type declarations (5,819 → 6,619 files).
+
+## 1.19.1 — 2026-11-25 · `deps`
+- `@shopify/hydrogen` and `@shopify/hydrogen-react` are no longer dependencies of the package. Tools unchanged.
+
+## 1.19.0 — 2026-11-17
+- Shorter `learn_shopify_api` description (13,566 → 13,394 characters). No other change to tools.
+
+## 1.18.0 — 2026-10-27 · `api`
+- New API `flow` (Shopify Flow) for `learn_shopify_api`, with its own instructions.
+- 5 tools.
+
+## 1.17.0 — 2026-10-16 · `versions`
+- Bundled GraphQL schemas move forward: 2027-01 schemas added for Admin, Customer, Storefront, Payments Apps and the Functions APIs, plus Partner 2026-10 and 2027-01; the 2025-10 schemas and Partner 2025-07 removed. Tools unchanged.
+
+## 1.16.1 — 2026-10-14 · `breaking` `api` `versions`
+- `validate` no longer accepts `functions_discounts_allocator` as an `api` value, and the `functions_discounts_allocator_unstable` schema is removed. Calls that validate discount allocator Functions with that value will fail.
 ## 1.16.0 — 2026-09-25 · `breaking`
 - `validate_graphql_codeblocks` and `validate_component_codeblocks` are **merged into one tool, `validate`**, which dispatches on its `api` argument. `validate_theme` stays separate (it validates a directory, not inline code). With `LIQUID_VALIDATION_MODE=partial`, `liquid` joins the `api` values of `validate`.
 - Prompts, skills or agents that call the old tool names by name will fail.

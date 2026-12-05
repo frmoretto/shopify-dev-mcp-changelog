@@ -5,7 +5,58 @@
   <link href="https://frmoretto.github.io/shopify-dev-mcp-changelog/feed.xml" rel="self"/>
   <link href="https://frmoretto.github.io/shopify-dev-mcp-changelog/CHANGELOG"/>
   <id>https://frmoretto.github.io/shopify-dev-mcp-changelog/</id>
-  <updated>2026-09-25T00:00:00Z</updated>
+  <updated>2026-12-03T00:00:00Z</updated>
+  <entry>
+    <title>@shopify/dev-mcp 1.19.3 — 2026-12-03 · 1.19.2 — 2026-12-01</title>
+    <link href="https://frmoretto.github.io/shopify-dev-mcp-changelog/CHANGELOG#1193-2026-12-03-1192-2026-12-01"/>
+    <id>https://frmoretto.github.io/shopify-dev-mcp-changelog/versions/1.19.3</id>
+    <updated>2026-12-03T00:00:00Z</updated>
+
+    <content type="text">- No change to tools, parameters or descriptions. 1.19.3 bundles more type declarations (5,819 → 6,619 files).</content>
+  </entry>
+  <entry>
+    <title>@shopify/dev-mcp 1.19.1 — 2026-11-25</title>
+    <link href="https://frmoretto.github.io/shopify-dev-mcp-changelog/CHANGELOG#1191-2026-11-25"/>
+    <id>https://frmoretto.github.io/shopify-dev-mcp-changelog/versions/1.19.1</id>
+    <updated>2026-11-25T00:00:00Z</updated>
+    <category term="deps"/>
+    <content type="text">- `@shopify/hydrogen` and `@shopify/hydrogen-react` are no longer dependencies of the package. Tools unchanged.</content>
+  </entry>
+  <entry>
+    <title>@shopify/dev-mcp 1.19.0 — 2026-11-17</title>
+    <link href="https://frmoretto.github.io/shopify-dev-mcp-changelog/CHANGELOG#1190-2026-11-17"/>
+    <id>https://frmoretto.github.io/shopify-dev-mcp-changelog/versions/1.19.0</id>
+    <updated>2026-11-17T00:00:00Z</updated>
+
+    <content type="text">- Shorter `learn_shopify_api` description (13,566 → 13,394 characters). No other change to tools.</content>
+  </entry>
+  <entry>
+    <title>@shopify/dev-mcp 1.18.0 — 2026-10-27</title>
+    <link href="https://frmoretto.github.io/shopify-dev-mcp-changelog/CHANGELOG#1180-2026-10-27"/>
+    <id>https://frmoretto.github.io/shopify-dev-mcp-changelog/versions/1.18.0</id>
+    <updated>2026-10-27T00:00:00Z</updated>
+    <category term="api"/>
+    <content type="text">- New API `flow` (Shopify Flow) for `learn_shopify_api`, with its own instructions.
+- 5 tools.</content>
+  </entry>
+  <entry>
+    <title>@shopify/dev-mcp 1.17.0 — 2026-10-16</title>
+    <link href="https://frmoretto.github.io/shopify-dev-mcp-changelog/CHANGELOG#1170-2026-10-16"/>
+    <id>https://frmoretto.github.io/shopify-dev-mcp-changelog/versions/1.17.0</id>
+    <updated>2026-10-16T00:00:00Z</updated>
+    <category term="versions"/>
+    <content type="text">- Bundled GraphQL schemas move forward: 2027-01 schemas added for Admin, Customer, Storefront, Payments Apps and the Functions APIs, plus Partner 2026-10 and 2027-01; the 2025-10 schemas and Partner 2025-07 removed. Tools unchanged.</content>
+  </entry>
+  <entry>
+    <title>@shopify/dev-mcp 1.16.1 — 2026-10-14</title>
+    <link href="https://frmoretto.github.io/shopify-dev-mcp-changelog/CHANGELOG#1161-2026-10-14"/>
+    <id>https://frmoretto.github.io/shopify-dev-mcp-changelog/versions/1.16.1</id>
+    <updated>2026-10-14T00:00:00Z</updated>
+    <category term="breaking"/>
+    <category term="api"/>
+    <category term="versions"/>
+    <content type="text">- `validate` no longer accepts `functions_discounts_allocator` as an `api` value, and the `functions_discounts_allocator_unstable` schema is removed. Calls that validate discount allocator Functions with that value will fail.</content>
+  </entry>
   <entry>
     <title>@shopify/dev-mcp 1.16.0 — 2026-09-25</title>
     <link href="https://frmoretto.github.io/shopify-dev-mcp-changelog/CHANGELOG#1160-2026-09-25"/>
