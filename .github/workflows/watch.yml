@@ -8,6 +8,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write
 
 concurrency:
   group: watch
@@ -24,8 +25,40 @@ jobs:
         with:
           node-version: 24
 
+      # One record pull request at a time. While one is open, no new one is opened: the next
+      # run after the merge picks up any later version. If it stays open for 7 days or more,
+      # the job opens an issue (once) and fails, so a changelog that is not being updated
+      # shows up as a red run instead of a green one.
+      - name: Stop if a record pull request is already open
+        id: open
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pr=$(gh pr list --state open --json number,createdAt,headRefName \
+            --jq '[.[] | select(.headRefName | startswith("record/"))] | sort_by(.createdAt) | .[0] // empty')
+          if [ -z "$pr" ]; then
+            echo "open=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "open=true" >> "$GITHUB_OUTPUT"
+          num=$(echo "$pr" | jq -r .number)
+          created=$(echo "$pr" | jq -r .createdAt)
+          age=$(( ( $(date -u +%s) - $(date -u -d "$created" +%s) ) / 86400 ))
+          echo "Record pull request #$num has been open for $age day(s); not opening another."
+          if [ "$age" -ge 7 ]; then
+            existing=$(gh issue list --state open --search "in:title waiting for review" --json number --jq '.[0].number // empty')
+            if [ -z "$existing" ]; then
+              gh issue create \
+                --title "Record pull request #$num waiting for review for $age days" \
+                --body "The published changelog is not being updated: #$num has been open since $created. Review it, write the CHANGELOG.md entries, run \`node scripts/build-feed.mjs\` and merge. The watcher opens no new pull request while one is open."
+            fi
+            echo "::error::Record pull request #$num open for $age days: the changelog is stale."
+            exit 1
+          fi
+
       - name: Find versions not yet recorded
         id: new
+        if: steps.open.outputs.open != 'true'
         run: |
           node scripts/check-new.mjs > new-versions.txt
           cat new-versions.txt
@@ -33,7 +66,7 @@ jobs:
           echo "list=$(tr '\n' ' ' < new-versions.txt | sed 's/ *$//')" >> "$GITHUB_OUTPUT"
 
       - name: Record and diff each new version
-        if: steps.new.outputs.count != '0'
+        if: steps.open.outputs.open != 'true' && steps.new.outputs.count != '0'
         run: |
           for v in ${{ steps.new.outputs.list }}; do
             node scripts/collect.mjs "$v"
@@ -42,7 +75,7 @@ jobs:
           rm new-versions.txt
 
       - name: Open a pull request for review
-        if: steps.new.outputs.count != '0'
+        if: steps.open.outputs.open != 'true' && steps.new.outputs.count != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
